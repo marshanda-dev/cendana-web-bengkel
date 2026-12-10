@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak | CV. Cendana Moto Vision</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <img src="assets/images/logo.jpg" alt="Logo CV. Cendana Moto Vision" class="logo-fixed" />
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html?skipOpening=1">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="mapping.html">Mapping</a></li>
+      </ul>
+    </nav>
+
+    <section class="contact-page" data-aos="fade-up">
+      <h2>Hubungi Kami</h2>
+
+      <div class="contact-info">
+        <p><strong>Alamat:</strong><br>
+          <a href="https://maps.app.goo.gl/5oaAor8tkHGsJkQx9" target="_blank" rel="noopener noreferrer">
+            perum al falah 4 jl. Cendana, rawakalong, bogor
+          </a>
+        </p>
+
+        <p><strong>Telepon:</strong><br>
+          <a href="tel:+6282125074809">0821-2507-4809</a>
+        </p>
+
+        <p><strong>Email:</strong><br>
+          <a href="mailto:cendanamotovision@gmail.com">cendanamotovision@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="consult-card" id="konsultasi">
+        <h3>Form Konsultasi</h3>
+        <p class="consult-sub">Ceritakan kebutuhan kendaraan Anda, tim kami akan membalas lewat email atau WhatsApp.</p>
+
+        <form id="consult-form" action="https://formspree.io/f/xaejyppq" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Konsultasi baru dari website Cendana Moto Vision">
+          <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+            </div>
+            <div class="form-group">
+              <label for="telepon">No. WhatsApp / Telepon</label>
+              <input type="tel" id="telepon" name="telepon" placeholder="08xx-xxxx-xxxx" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@contoh.com" required>
+            </div>
+            <div class="form-group">
+              <label for="layanan">Layanan yang Diminati</label>
+              <select id="layanan" name="layanan" required>
+                <option value="" selected disabled>Pilih layanan</option>
+                <option>Perawatan &amp; Servis Mobil</option>
+                <option>Instalasi Gas DIGITRONIC CNG</option>
+                <option>Diagnosa &amp; Konsultasi Teknis</option>
+                <option>Servis Kaki-Kaki &amp; Suspensi</option>
+                <option>Servis Rem &amp; Sistem Keamanan</option>
+                <option>Ganti Oli &amp; Filter</option>
+                <option>Perawatan AC Mobil</option>
+                <option>Home Service &amp; Emergency Call</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kendaraan">Jenis Kendaraan</label>
+            <input type="text" id="kendaraan" name="kendaraan" placeholder="Contoh: Toyota Avanza 2018">
+          </div>
+
+          <div class="form-group">
+            <label for="pesan">Pesan / Keluhan</label>
+            <textarea id="pesan" name="pesan" rows="5" placeholder="Jelaskan keluhan atau kebutuhan Anda..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-review consult-btn" id="consult-submit">Kirim Konsultasi</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="lokasi">
+        <iframe
+          src="https://www.google.com/maps?q=Perumahan+Al+Falah+4+Blok+H+No+13,+Gunung+Sindur,+Kabupaten+Bogor&output=embed"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-copy">&copy; 2026 CV. Cendana Moto Vision. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({duration: 1000, once: true});</script>
+    <script>
+      const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejyppq';
+
+      const consultForm = document.getElementById('consult-form');
+      const formStatus = document.getElementById('form-status');
+      const submitBtn = document.getElementById('consult-submit');
+
+      consultForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formStatus.className = 'form-status';
+
+        if (!consultForm.checkValidity()) {
+          consultForm.reportValidity();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
+
+        try {
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(consultForm)
+          });
+
+          if (res.ok) {
+            formStatus.textContent = 'Terima kasih! Konsultasi Anda sudah terkirim. Kami akan segera menghubungi Anda.';
+            formStatus.classList.add('ok');
+            consultForm.reset();
+          } else {
+            throw new Error('Gagal mengirim');
+          }
+        } catch (err) {
+          formStatus.textContent = 'Maaf, pesan belum terkirim. Silakan coba lagi atau hubungi kami lewat telepon/email di atas.';
+          formStatus.classList.add('err');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Kirim Konsultasi';
+        }
+      });
+    </script>
+  </body>
+</html>
